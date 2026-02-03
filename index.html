@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  :root {
+    --bg: #0f111a;
+    --card-bg: rgba(30, 31, 34, 0.7);
+    --accent: #5865f2;
+    --accent-glow: rgba(88, 101, 242, 0.4);
+    --low: #ff4757;
+    --mid: #ffa502;
+    --high: #2ed573;
+    --text: #ffffff;
+    --text-muted: #949ba4;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .glass-container {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .grid-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 15px;
+    padding: 0 15px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+  }
+
+  .question-card {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 15px;
+    background: rgba(255,255,255,0.02);
+    margin: 12px 0;
+    padding: 18px;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .question-card:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  .info h3 { margin: 0 0 5px 0; color: var(--accent); font-size: 15px; }
+  .info p { margin: 0; color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+
+  .tier { font-size: 12px; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.25); line-height: 1.3; }
+  .tier.low-t { border-left: 3px solid var(--low); }
+  .tier.mid-t { border-left: 3px solid var(--mid); }
+  .tier.high-t { border-left: 3px solid var(--high); }
+
+  .input-wrapper {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .input-wrapper label { font-size: 11px; color: var(--text-muted); margin-right: 15px; font-weight: bold; }
+
+  .score-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    width: 38px;
+    height: 32px;
+    border-radius: 6px;
+    margin-right: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 13px;
+  }
+
+  .score-btn:hover { background: rgba(88, 101, 242, 0.3); border-color: var(--accent); }
+  .score-btn.active { background: var(--accent); border-color: #fff; box-shadow: 0 0 15px var(--accent); font-weight: bold; }
+
+  .footer-stats {
+    position: sticky;
+    bottom: 0;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #18191c;
+    padding: 20px 30px;
+    border-radius: 16px;
+    border: 1px solid var(--accent);
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+  }
+
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .stat-value { font-size: 24px; font-weight: 800; color: #fff; }
+  #status-chip {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+    background: rgba(255,255,255,0.05);
+    transition: 0.3s;
+  }
+
+  /* Credits Styling */
+  .credits {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .credits span { color: var(--accent); font-weight: bold; }
+  .reset-link { cursor: pointer; margin-left: 15px; text-decoration: underline; transition: 0.2s; }
+  .reset-link:hover { color: var(--low); }
+</style>
+</head>
+<body>
+
+<div class="glass-container">
+  <div class="header">
+    <h1>Staff Evaluation Hub</h1>
+    <p style="color: var(--text-muted)">Interactive Rubric for Discord Junior Moderator Candidates</p>
+  </div>
+
+  <div class="grid-header">
+    <div>Question</div>
+    <div>0-2 Low</div>
+    <div>3 Benchmark</div>
+    <div>4-5 High</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-card" data-id="q1">
+    <div class="info"><h3>Commitment</h3><p>Why this server specifically?</p></div>
+    <div class="tier low-t">Vague, "I have time."</div>
+    <div class="tier mid-t">Genuinely cares for culture.</div>
+    <div class="tier high-t">Identifies specific goals.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" data-id="q2">
+    <div class="info"><h3>Availability</h3><p>Timezone & Peak Hour coverage.</p></div>
+    <div class="tier low-t">Unrealistic or vague hours.</div>
+    <div class="tier mid-t">Matches server peak hours.</div>
+    <div class="tier high-t">Covers staff dead-zones.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card" data-id="q3">
+    <div class="info"><h3>Conflict</h3><p>Handling public drama/arguments.</p></div>
+    <div class="tier low-t">Escalates or power-trips.</div>
+    <div class="tier mid-t">Calm; uses warn/mute.</div>
+    <div class="tier high-t">De-escalates; moves to DMs.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card" data-id="q4">
+    <div class="info"><h3>Ethics</h3><p>Friend breaking the rules.</p></div>
+    <div class="tier low-t">Gives passes / biased.</div>
+    <div class="tier mid-t">Treats everyone equally.</div>
+    <div class="tier high-t">Recuses self; seeks Lead.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card" data-id="q5">
+    <div class="info"><h3>Teamwork</h3><p>Handling ambiguous violations.</p></div>
+    <div class="tier low-t">Guesses or acts alone.</div>
+    <div class="tier mid-t">Asks senior staff first.</div>
+    <div class="tier high-t">Logs evidence; seeks consensus.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card" data-id="q6">
+    <div class="info"><h3>Technical</h3><p>Bot commands & Permissions.</p></div>
+    <div class="tier low-t">No experience with bots.</div>
+    <div class="tier mid-t">Knows !warn / !mute / logs.</div>
+    <div class="tier high-t">Expert in automod & roles.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card" data-id="q7">
+    <div class="info"><h3>Resilience</h3><p>User insults/harassment.</p></div>
+    <div class="tier low-t">Snaps back / spiteful ban.</div>
+    <div class="tier mid-t">Remains professional.</div>
+    <div class="tier high-t">Stays calm; offers appeals.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card" data-id="q8">
+    <div class="info"><h3>Rule Knowledge</h3><p>Purpose of the rules.</p></div>
+    <div class="tier low-t">Doesn't understand intent.</div>
+    <div class="tier mid-t">Knows basic safety reasons.</div>
+    <div class="tier high-t">Explains long-term health.</div>
+    <div class="input-wrapper"><label>SCORE:</label>
+      <button class="score-btn" onclick="setScore(this, 1)">1</button>
+      <button class="score-btn" onclick="setScore(this, 2)">2</button>
+      <button class="score-btn" onclick="setScore(this, 3)">3</button>
+      <button class="score-btn" onclick="setScore(this, 4)">4</button>
+      <button class="score-btn" onclick="setScore(this, 5)">5</button>
+    </div>
+  </div>
+
+  <div class="footer-stats">
+    <div>
+      <span class="stat-label">Final Evaluation Score</span>
+      <span class="stat-value" id="final-score">0</span><span style="color: var(--text-muted); font-weight: bold;"> / 40</span>
+    </div>
+    <div style="text-align: right;">
+      <span class="stat-label" style="margin-bottom: 6px;">Staff Recommendation</span>
+      <span id="status-chip">AWAITING DATA</span>
+    </div>
+  </div>
+
+  <div class="credits">
+    Made by <span>JoystiickMC</span>
+    <span class="reset-link" onclick="window.location.reload()">Reset Form</span>
+  </div>
+</div>
+
+<script>
+  let scores = { q1:0, q2:0, q3:0, q4:0, q5:0, q6:0, q7:0, q8:0 };
+
+  function setScore(btn, val) {
+    const card = btn.closest('.question-card');
+    const qId = card.getAttribute('data-id');
+    const btns = card.querySelectorAll('.score-btn');
+    
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    scores[qId] = val;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    document.getElementById('final-score').innerText = total;
+
+    const chip = document.getElementById('status-chip');
+    if (total >= 34) {
+      chip.innerText = "INSTANT HIRE";
+      chip.style.color = "#2ed573";
+      chip.style.background = "rgba(46, 213, 115, 0.15)";
+      chip.style.boxShadow = "0 0 15px rgba(46, 213, 115, 0.3)";
+    } else if (total >= 24) {
+      chip.innerText = "CONSIDER";
+      chip.style.color = "#ffa502";
+      chip.style.background = "rgba(255, 165, 2, 0.15)";
+      chip.style.boxShadow = "none";
+    } else if (total > 0) {
+      chip.innerText = "REJECT";
+      chip.style.color = "#ff4757";
+      chip.style.background = "rgba(255, 71, 87, 0.15)";
+      chip.style.boxShadow = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
